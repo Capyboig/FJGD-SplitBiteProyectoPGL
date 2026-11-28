@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">SplitBite</string>
+    <string name="cd_back">Volver</string>
+    <string name="cd_close">Cerrar</string>
+    <string name="cd_more_options">Más opciones</string>
+    <string name="cd_edit_tip">Editar propina</string>
+    <string name="cd_add_participant">Añadir comensal</string>
+    <string name="iva_included_note">IVA incluido en los precios del restaurante</string>
+    <string name="safe_payment_notice">Pago seguro. No se cargará nada al resto del grupo.</string>
 </resources>
