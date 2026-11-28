@@ -1,9 +1,9 @@
 # Progreso de Implementación — SplitBite
 
 - **Rama activa**: `feat/splitbite-mvp` (nunca `main`)
-- **Último commit verificado**: `Fase 3 completada`
-- **Fase actual**: `Fase 4 — View (Compose + UI Tests)`
-- **Siguiente tarea pendiente**: `Tarea 4.1 — Componentes compartidos en view/SplitBiteComponents.kt`
+- **Último commit verificado**: `Fase 4 completada`
+- **Fase actual**: `Fase 5 — Integración E2E y Cierre`
+- **Siguiente tarea pendiente**: `Tarea 5.1 — SplitBiteNavHost y MainActivity`
 
 ## Estado de Fases
 | Fase | Estado | Fecha | Commit cierre | Notas |
@@ -11,9 +11,9 @@
 | Fase 0 — Entorno, Git, Gradle y Tema | COMPLETADA (LUZ VERDE) | 2026-11-28 | `afff7a2` | `assembleDebug` + `testDebugUnitTest` OK |
 | Fase 1 — Model y Cálculo Exacto | COMPLETADA (LUZ VERDE) | 2026-11-28 | `ac93a1d` | `BillCalculator` exacto al céntimo |
 | Fase 2 — Repository | COMPLETADA (LUZ VERDE) | 2026-11-28 | `fc197a1` | `InMemorySplitBiteRepository` + `SampleBillData` OK |
-| Fase 3 — ViewModels y Factories | COMPLETADA (LUZ VERDE) | 2026-11-28 | `feat/splitbite-mvp` | 0 Hilt, 3 `ViewModelProvider.Factory` + 32 unit tests OK |
-| Fase 4 — View (Compose + UI Tests) | EN PROGRESO | - | - | Iniciando TDD UI RED |
-| Fase 5 — Integración E2E y Cierre | PENDIENTE | - | - | - |
+| Fase 3 — ViewModels y Factories | COMPLETADA (LUZ VERDE) | 2026-11-28 | `b8bf598` | 0 Hilt, 3 `ViewModelProvider.Factory` + unit tests OK |
+| Fase 4 — View (Compose + UI Tests) | COMPLETADA (LUZ VERDE) | 2026-11-28 | `feat/splitbite-mvp` | `assembleDebug` + `assembleDebugAndroidTest` + `testDebugUnitTest` OK |
+| Fase 5 — Integración E2E y Cierre | EN PROGRESO | - | - | Iniciando TDD RED E2E |
 
 ## Registro de Tareas Completadas (Luz Verde)
 - [x] **Tarea 0.1**: Rama `feat/splitbite-mvp` creada desde estado inicial sin tocar `main` y baseline `testDebugUnitTest` verificado.
@@ -29,3 +29,7 @@
 - [x] **Tarea 3.1**: `MainDispatcherRule.kt`, `SplitBillViewModel` + `SplitBillViewModelFactory` + `SplitBillViewModelTest.kt`.
 - [x] **Tarea 3.2**: `MyPaymentViewModel` + `MyPaymentViewModelFactory` + `MyPaymentViewModelTest.kt`.
 - [x] **Tarea 3.3**: `PaymentConfirmationViewModel` + `PaymentConfirmationViewModelFactory` + `PaymentConfirmationViewModelTest.kt`.
+- [x] **Tarea 4.1**: `view/SplitBiteComponents.kt` + `SplitBiteComponentsTest.kt`.
+- [x] **Tarea 4.2**: `view/SplitBillScreen.kt` + `view/SplitBillModals.kt` + `SplitBillScreenTest.kt`.
+- [x] **Tarea 4.3**: `view/MyPaymentScreen.kt` + `MyPaymentScreenTest.kt`.
+- [x] **Tarea 4.4**: `view/PaymentConfirmationScreen.kt` + `PaymentConfirmationScreenTest.kt`.
