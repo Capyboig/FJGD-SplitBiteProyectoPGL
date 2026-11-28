@@ -1,18 +1,18 @@
 # Progreso de Implementación — SplitBite
 
 - **Rama activa**: `feat/splitbite-mvp` (nunca `main`)
-- **Último commit verificado**: `Fase 2 completada`
-- **Fase actual**: `Fase 3 — ViewModels y Factories`
-- **Siguiente tarea pendiente**: `Tarea 3.1 — SplitBillViewModel y SplitBillViewModelFactory`
+- **Último commit verificado**: `Fase 3 completada`
+- **Fase actual**: `Fase 4 — View (Compose + UI Tests)`
+- **Siguiente tarea pendiente**: `Tarea 4.1 — Componentes compartidos en view/SplitBiteComponents.kt`
 
 ## Estado de Fases
 | Fase | Estado | Fecha | Commit cierre | Notas |
 |---|---|---|---|---|
 | Fase 0 — Entorno, Git, Gradle y Tema | COMPLETADA (LUZ VERDE) | 2026-11-28 | `afff7a2` | `assembleDebug` + `testDebugUnitTest` OK |
 | Fase 1 — Model y Cálculo Exacto | COMPLETADA (LUZ VERDE) | 2026-11-28 | `ac93a1d` | `BillCalculator` exacto al céntimo |
-| Fase 2 — Repository | COMPLETADA (LUZ VERDE) | 2026-11-28 | `feat/splitbite-mvp` | `InMemorySplitBiteRepository` + `SampleBillData` OK |
-| Fase 3 — ViewModels y Factories | EN PROGRESO | - | - | Iniciando TDD RED |
-| Fase 4 — View (Compose + UI Tests) | PENDIENTE | - | - | - |
+| Fase 2 — Repository | COMPLETADA (LUZ VERDE) | 2026-11-28 | `fc197a1` | `InMemorySplitBiteRepository` + `SampleBillData` OK |
+| Fase 3 — ViewModels y Factories | COMPLETADA (LUZ VERDE) | 2026-11-28 | `feat/splitbite-mvp` | 0 Hilt, 3 `ViewModelProvider.Factory` + 32 unit tests OK |
+| Fase 4 — View (Compose + UI Tests) | EN PROGRESO | - | - | Iniciando TDD UI RED |
 | Fase 5 — Integración E2E y Cierre | PENDIENTE | - | - | - |
 
 ## Registro de Tareas Completadas (Luz Verde)
@@ -26,3 +26,6 @@
 - [x] **Tarea 2.1**: Datos semilla *La Mesa Verde* en `repository/SampleBillData.kt` + `SampleBillDataTest.kt`.
 - [x] **Tarea 2.2**: Operaciones CRUD de comensales, platos y propina en `repository/SplitBiteRepository.kt` + `SplitBiteRepositoryBillActionsTest.kt`.
 - [x] **Tarea 2.3**: Métodos de pago, retención segura y `SplitBiteRepositoryProvider` + `SplitBiteRepositoryPaymentTest.kt`.
+- [x] **Tarea 3.1**: `MainDispatcherRule.kt`, `SplitBillViewModel` + `SplitBillViewModelFactory` + `SplitBillViewModelTest.kt`.
+- [x] **Tarea 3.2**: `MyPaymentViewModel` + `MyPaymentViewModelFactory` + `MyPaymentViewModelTest.kt`.
+- [x] **Tarea 3.3**: `PaymentConfirmationViewModel` + `PaymentConfirmationViewModelFactory` + `PaymentConfirmationViewModelTest.kt`.
