@@ -1,17 +1,17 @@
 # Progreso de Implementación — SplitBite
 
 - **Rama activa**: `feat/splitbite-mvp` (nunca `main`)
-- **Último commit verificado**: `Fase 1 completada`
-- **Fase actual**: `Fase 2 — Repository`
-- **Siguiente tarea pendiente**: `Tarea 2.1 — Datos semilla en repository/SampleBillData.kt`
+- **Último commit verificado**: `Fase 2 completada`
+- **Fase actual**: `Fase 3 — ViewModels y Factories`
+- **Siguiente tarea pendiente**: `Tarea 3.1 — SplitBillViewModel y SplitBillViewModelFactory`
 
 ## Estado de Fases
 | Fase | Estado | Fecha | Commit cierre | Notas |
 |---|---|---|---|---|
 | Fase 0 — Entorno, Git, Gradle y Tema | COMPLETADA (LUZ VERDE) | 2026-11-28 | `afff7a2` | `assembleDebug` + `testDebugUnitTest` OK |
-| Fase 1 — Model y Cálculo Exacto | COMPLETADA (LUZ VERDE) | 2026-11-28 | `feat/splitbite-mvp` | `BillCalculator` exacto al céntimo (`43,68 €`, `34,88 €`, `27,18 €`, `4,26 €`) |
-| Fase 2 — Repository | EN PROGRESO | - | - | Iniciando TDD RED |
-| Fase 3 — ViewModels y Factories | PENDIENTE | - | - | - |
+| Fase 1 — Model y Cálculo Exacto | COMPLETADA (LUZ VERDE) | 2026-11-28 | `ac93a1d` | `BillCalculator` exacto al céntimo |
+| Fase 2 — Repository | COMPLETADA (LUZ VERDE) | 2026-11-28 | `feat/splitbite-mvp` | `InMemorySplitBiteRepository` + `SampleBillData` OK |
+| Fase 3 — ViewModels y Factories | EN PROGRESO | - | - | Iniciando TDD RED |
 | Fase 4 — View (Compose + UI Tests) | PENDIENTE | - | - | - |
 | Fase 5 — Integración E2E y Cierre | PENDIENTE | - | - | - |
 
@@ -23,3 +23,6 @@
 - [x] **Tarea 1.2**: Cálculos base y formato euro/fracciones en `model/BillCalculator.kt` + `BillCalculatorBasicTest.kt`.
 - [x] **Tarea 1.3**: Reparto exacto con ajuste de céntimos y propina proporcional en `model/BillCalculator.kt` + `BillCalculatorSplitPrecisionTest.kt`.
 - [x] **Tarea 1.4**: Estados UI inmutables en `model/SplitBiteUiStates.kt` + `SplitBiteUiStatesTest.kt`.
+- [x] **Tarea 2.1**: Datos semilla *La Mesa Verde* en `repository/SampleBillData.kt` + `SampleBillDataTest.kt`.
+- [x] **Tarea 2.2**: Operaciones CRUD de comensales, platos y propina en `repository/SplitBiteRepository.kt` + `SplitBiteRepositoryBillActionsTest.kt`.
+- [x] **Tarea 2.3**: Métodos de pago, retención segura y `SplitBiteRepositoryProvider` + `SplitBiteRepositoryPaymentTest.kt`.
