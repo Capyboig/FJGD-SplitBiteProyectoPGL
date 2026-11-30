@@ -1,9 +1,9 @@
 # Progreso de Implementación — SplitBite
 
 - **Rama activa**: `feat/splitbite-mvp` (nunca `main`)
-- **Último commit verificado**: `Fase 4 completada`
-- **Fase actual**: `Fase 5 — Integración E2E y Cierre`
-- **Siguiente tarea pendiente**: `Tarea 5.1 — SplitBiteNavHost y MainActivity`
+- **Estado global**: **COMPLETADO — TODAS LAS FASES EN LUZ VERDE**
+- **Fase actual**: `Proyecto completado (Fases 0–5 cerradas)`
+- **Siguiente acción**: Revisión de Francisco y merge/push a `Develop` / `main` según su criterio.
 
 ## Estado de Fases
 | Fase | Estado | Fecha | Commit cierre | Notas |
@@ -12,8 +12,8 @@
 | Fase 1 — Model y Cálculo Exacto | COMPLETADA (LUZ VERDE) | 2026-11-28 | `ac93a1d` | `BillCalculator` exacto al céntimo |
 | Fase 2 — Repository | COMPLETADA (LUZ VERDE) | 2026-11-28 | `fc197a1` | `InMemorySplitBiteRepository` + `SampleBillData` OK |
 | Fase 3 — ViewModels y Factories | COMPLETADA (LUZ VERDE) | 2026-11-28 | `b8bf598` | 0 Hilt, 3 `ViewModelProvider.Factory` + unit tests OK |
-| Fase 4 — View (Compose + UI Tests) | COMPLETADA (LUZ VERDE) | 2026-11-28 | `feat/splitbite-mvp` | `assembleDebug` + `assembleDebugAndroidTest` + `testDebugUnitTest` OK |
-| Fase 5 — Integración E2E y Cierre | EN PROGRESO | - | - | Iniciando TDD RED E2E |
+| Fase 4 — View (Compose + UI Tests) | COMPLETADA (LUZ VERDE) | 2026-11-28 | `5eb4ae1` | `assembleDebug` + `assembleDebugAndroidTest` + `testDebugUnitTest` OK |
+| Fase 5 — Integración E2E y Cierre | COMPLETADA (LUZ VERDE) | 2026-11-28 | `feat/splitbite-mvp` | `SplitBiteNavHost` + `MainActivity` + auditoría `ObligacionesASeguir.md` OK |
 
 ## Registro de Tareas Completadas (Luz Verde)
 - [x] **Tarea 0.1**: Rama `feat/splitbite-mvp` creada desde estado inicial sin tocar `main` y baseline `testDebugUnitTest` verificado.
@@ -33,3 +33,5 @@
 - [x] **Tarea 4.2**: `view/SplitBillScreen.kt` + `view/SplitBillModals.kt` + `SplitBillScreenTest.kt`.
 - [x] **Tarea 4.3**: `view/MyPaymentScreen.kt` + `MyPaymentScreenTest.kt`.
 - [x] **Tarea 4.4**: `view/PaymentConfirmationScreen.kt` + `PaymentConfirmationScreenTest.kt`.
+- [x] **Tarea 5.1**: `view/SplitBiteNavHost.kt` + `MainActivity.kt` + `SplitBiteNavigationLogicTest.kt` + `SplitBiteEndToEndTest.kt`.
+- [x] **Tarea 5.2**: Auditoría integral contra `ObligacionesASeguir.md` (0 Hilt, carpetas exactas, `Factory` obligatorias, `main` intacto) y verificación completa en verde.
