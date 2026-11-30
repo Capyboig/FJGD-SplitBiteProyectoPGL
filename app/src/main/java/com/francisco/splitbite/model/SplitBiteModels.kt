@@ -83,4 +83,6 @@ data class BillTable(
 
     fun selectedPaymentMethod(): PaymentMethod? =
         availablePaymentMethods.firstOrNull { it.id == selectedPaymentMethodId }
+
+    fun isEmpty(): Boolean = participants.isEmpty() && dishes.isEmpty()
 }

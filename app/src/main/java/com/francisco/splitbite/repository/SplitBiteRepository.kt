@@ -16,6 +16,7 @@ import java.util.Locale
 
 interface SplitBiteRepository {
     val billState: StateFlow<BillTable>
+    fun initBill(restaurantName: String, occasionLabel: String = ""): Result<Unit>
     fun selectActiveParticipant(participantId: String)
     fun addParticipant(name: String): Result<Unit>
     fun addDish(
@@ -41,6 +42,25 @@ class InMemorySplitBiteRepository(
     override val billState: StateFlow<BillTable> = _billState.asStateFlow()
 
     private var paymentSequence = 84
+
+    override fun initBill(restaurantName: String, occasionLabel: String): Result<Unit> {
+        val trimmedName = restaurantName.trim()
+        if (trimmedName.isEmpty()) {
+            return Result.failure(IllegalArgumentException("El nombre del restaurante es obligatorio"))
+        }
+        val trimmedOccasion = occasionLabel.trim()
+        _billState.update { current ->
+            current.copy(
+                restaurantName = trimmedName,
+                occasionLabel = trimmedOccasion,
+                participants = emptyList(),
+                dishes = emptyList(),
+                activeParticipantId = "",
+                selectedPaymentMethodId = current.selectedPaymentMethodId
+            )
+        }
+        return Result.success(Unit)
+    }
 
     override fun selectActiveParticipant(participantId: String) {
         _billState.update { current ->
@@ -240,7 +260,23 @@ class InMemorySplitBiteRepository(
 
 /**
  * Shared in-memory repository holder without Hilt.
+ * Starts with an empty BillTable so the user goes through SetupScreen first.
+ * Tests that need sample data should instantiate InMemorySplitBiteRepository(SampleBillData.createDefaultBill()) directly.
  */
 object SplitBiteRepositoryProvider {
-    val instance: SplitBiteRepository by lazy { InMemorySplitBiteRepository() }
+    val instance: SplitBiteRepository by lazy {
+        InMemorySplitBiteRepository(
+            initialBill = BillTable(
+                id = "main_bill",
+                restaurantName = "",
+                occasionLabel = "",
+                tipPercentage = 10,
+                activeParticipantId = "",
+                participants = emptyList(),
+                dishes = emptyList(),
+                availablePaymentMethods = emptyList(),
+                selectedPaymentMethodId = ""
+            )
+        )
+    }
 }
