@@ -1,10 +1,13 @@
 package com.francisco.splitbite.view
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import com.francisco.splitbite.ui.theme.SplitBiteTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -35,15 +38,17 @@ class SplitBiteComponentsTest {
         var clicked = false
         composeRule.setContent {
             SplitBiteTheme {
-                PrimaryTerracottaButton(
-                    text = "Revisar mi parte",
-                    onClick = { clicked = true }
-                )
-                PrimaryTerracottaButton(
-                    text = "Deshabilitado",
-                    enabled = false,
-                    onClick = {}
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PrimaryTerracottaButton(
+                        text = "Revisar mi parte",
+                        onClick = { clicked = true }
+                    )
+                    PrimaryTerracottaButton(
+                        text = "Deshabilitado",
+                        enabled = false,
+                        onClick = {}
+                    )
+                }
             }
         }
 
