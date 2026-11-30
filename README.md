@@ -4,10 +4,10 @@ Aplicación Android para dividir la cuenta de una comida o cena de forma justa y
 
 He de decir que he usado varios modelos (Abajo al final en autor los nombro lógicamente) y explicare como he usado cada uno;
 
-1.- Qwen 3.8 27b; Primera toma de contacto de planificación para trazar el Plan.md
-2.- Hydrogen Ultra High; Segunda toma de contacto de la planificación, tras la correcion de ciertas normas y especificaciones que no se aplicaron al plan las re leyo hydrogen, me aviso y trazo el plan
-3.- Qwen 3 30b a3b; Agente de programacion para las primeras fases 1-5 (Las cuales no se comitearon ni pushearon por un error de MCP)
-4.- DeepSeek 4.1 Flash; Agente de programación de repaso del codigo anterior, arreglando errores que saque o cosas que no siguio y termino de aplicar la ultima fase
+- ** Qwen 3.8 27b; Primera toma de contacto de planificación para trazar el Plan.md
+- ** Hydrogen Ultra High; Segunda toma de contacto de la planificación, tras la correcion de ciertas normas y especificaciones que no se aplicaron al plan las re leyo hydrogen, me aviso y trazo el plan
+- ** Qwen 3 30b a3b; Agente de programacion para las primeras fases 1-5 (Las cuales no se comitearon ni pushearon por un error de MCP)
+- ** DeepSeek 4.1 Flash; Agente de programación de repaso del codigo anterior, arreglando errores que saque o cosas que no siguio y termino de aplicar la ultima fase
 
 
 > **Estado**: Fase 6 completada (onboarding dinámico y mesa personalizable). Todas las fases 0–6 en luz verde.
