@@ -12,6 +12,8 @@ import com.francisco.splitbite.viewmodel.MyPaymentViewModel
 import com.francisco.splitbite.viewmodel.MyPaymentViewModelFactory
 import com.francisco.splitbite.viewmodel.PaymentConfirmationViewModel
 import com.francisco.splitbite.viewmodel.PaymentConfirmationViewModelFactory
+import com.francisco.splitbite.viewmodel.SetupViewModel
+import com.francisco.splitbite.viewmodel.SetupViewModelFactory
 import com.francisco.splitbite.viewmodel.SplitBillViewModel
 import com.francisco.splitbite.viewmodel.SplitBillViewModelFactory
 
@@ -23,6 +25,9 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SplitBiteTheme {
+                val setupViewModel: SetupViewModel = viewModel(
+                    factory = SetupViewModelFactory(repository)
+                )
                 val splitBillViewModel: SplitBillViewModel = viewModel(
                     factory = SplitBillViewModelFactory(repository)
                 )
@@ -34,9 +39,11 @@ class MainActivity : ComponentActivity() {
                 )
 
                 SplitBiteNavHost(
+                    setupViewModel = setupViewModel,
                     splitBillViewModel = splitBillViewModel,
                     myPaymentViewModel = myPaymentViewModel,
                     paymentConfirmationViewModel = paymentConfirmationViewModel,
+                    startOnSetup = repository.billState.value.isEmpty(),
                     onExitApp = { finish() }
                 )
             }
