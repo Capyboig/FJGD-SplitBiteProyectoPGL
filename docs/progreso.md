@@ -1,10 +1,10 @@
 # Progreso de Implementación — SplitBite
 
 - **Rama activa**: `feat/splitbite-mvp` (nunca `main`)
-- **Estado global**: **FASE 6 EN CURSO** — Fases 0–5 cerradas; Tareas 6.1–6.3 implementadas, testeadas y commiteadas en ramas por tarea e integradas en `develop`. Tareas 6.4–6.5 pendientes.
-- **Fase actual**: `Fase 6 — App Dinámica: Onboarding y Mesa Personalizable (3 de 5 tareas)`
-- **Siguiente acción**: Tarea 6.4 (`SetupScreen` + `SetupScreenTest`) y Tarea 6.5 (NavHost con `SETUP`, wiring en `MainActivity`, E2E), partiendo de `develop`.
-- **Última revisión de estado**: 2026-11-30 (estado documentado + trazabilidad Git de 6.1–6.3 registrada en `develop`).
+- **Estado global**: **FASE 6 COMPLETADA — TODAS LAS FASES EN LUZ VERDE (0–6)**
+- **Fase actual**: `Proyecto completo (Fases 0–6 cerradas)`
+- **Siguiente acción**: Revisión de Francisco y merge/push a `main` según su criterio (siempre con todos los tests en verde).
+- **Última revisión de estado**: 2026-11-30 (Fase 6 cerrada; unit tests, compilación y 16 tests instrumentados en verde).
 
 ## Estado de Fases
 | Fase | Estado | Fecha | Commit cierre | Notas |
@@ -15,7 +15,7 @@
 | Fase 3 — ViewModels y Factories | COMPLETADA (LUZ VERDE) | 2026-11-28 | `b8bf598` | 0 Hilt, 3 `ViewModelProvider.Factory` + unit tests OK |
 | Fase 4 — View (Compose + UI Tests) | COMPLETADA (LUZ VERDE) | 2026-11-28 | `5eb4ae1` | `assembleDebug` + `assembleDebugAndroidTest` + `testDebugUnitTest` OK |
 | Fase 5 — Integración E2E y Cierre | COMPLETADA (LUZ VERDE) | 2026-11-28 | `1393ac8` | `SplitBiteNavHost` + `MainActivity` + auditoría `ObligacionesASeguir.md` OK |
-| Fase 6 — App Dinámica: Onboarding y Mesa Personalizable | EN CURSO (3/5 tareas) | 2026-11-30 | `d52ba44` (merge parcial) | 6.1–6.3 en ramas `tarea/fase6-*` + `testDebugUnitTest` verde; 6.4–6.5 pendientes |
+| Fase 6 — App Dinámica: Onboarding y Mesa Personalizable | COMPLETADA (LUZ VERDE) | 2026-11-30 | `2734dd3` | `SetupScreen` + `SETUP` en NavHost + 2 E2E; unit + 16 instrumentados OK |
 
 ## Registro de Tareas Completadas (Luz Verde)
 - [x] **Tarea 0.1**: Rama `feat/splitbite-mvp` creada desde estado inicial sin tocar `main` y baseline `testDebugUnitTest` verificado.
@@ -37,13 +37,18 @@
 - [x] **Tarea 4.4**: `view/PaymentConfirmationScreen.kt` + `PaymentConfirmationScreenTest.kt`.
 - [x] **Tarea 5.1**: `view/SplitBiteNavHost.kt` + `MainActivity.kt` + `SplitBiteNavigationLogicTest.kt` + `SplitBiteEndToEndTest.kt`.
 - [x] **Tarea 5.2**: Auditoría integral contra `ObligacionesASeguir.md` (0 Hilt, carpetas exactas, `Factory` obligatorias, `main` intacto) y verificación completa en verde.
+- [x] **Tarea 6.1**: `SetupStep`, `SetupUiState` y `BillTable.isEmpty()` + `SetupModelTest.kt` (commit `5a02c20`).
+- [x] **Tarea 6.2**: `initBill()` + provider con mesa vacía + `SetupRepositoryTest.kt` (commit `762495c`).
+- [x] **Tarea 6.3**: `SetupViewModel` + `SetupViewModelFactory` + `SetupViewModelTest.kt` (commit `e4e8630`).
+- [x] **Tarea 6.4**: `view/SetupScreen.kt` (2 pasos) + `SetupScreenTest.kt` (commit `5131a06`; 8 UI tests en verde).
+- [x] **Tarea 6.5**: `SETUP` en `SplitBiteNavHost`, wiring de `SetupViewModel` en `MainActivity`, E2E dinámico y navegación actualizada (commit `b3759e8`).
 
 ---
 
 ## Fase 6 — Estado detallado (comparado con `docs/Plan_Fase6.md`)
 
-> Revisión hecha leyendo el código actual y ejecutando `.\gradlew.bat testDebugUnitTest` (resultado: **verde**, exit 0).
-> **No se ha implementado código nuevo**: esta sección documenta por dónde va la fase y su trazabilidad Git (ramas y commits por tarea).
+> Fase cerrada con verificación completa: `assembleDebug`, `testDebugUnitTest`, `assembleDebugAndroidTest` y `connectedDebugAndroidTest` (16 tests instrumentados) en **verde**.
+> Cada tarea tiene su rama y commit atómicos, publicados en `origin` e integrados en `develop`.
 
 ### Resumen por tarea
 
@@ -52,8 +57,8 @@
 | 6.1 — Modelos: `BillTable.isEmpty()` + `SetupStep` + `SetupUiState` | **IMPLEMENTADA Y COMMITEADA** | Sí | `SetupModelTest` verde | `5a02c20` en `tarea/fase6-1-modelos` |
 | 6.2 — Repository: `initBill()` + provider vacío | **IMPLEMENTADA Y COMMITEADA** | Sí | `SetupRepositoryTest` verde | `762495c` en `tarea/fase6-2-repository` |
 | 6.3 — ViewModel: `SetupViewModel` + `SetupViewModelFactory` | **IMPLEMENTADA Y COMMITEADA** | Sí | `SetupViewModelTest` verde | `e4e8630` en `tarea/fase6-3-viewmodel` |
-| 6.4 — View: `SetupScreen` (2 pasos) + `SetupScreenTest` | **NO INICIADA** | No existe `view/SetupScreen.kt` | No existe `view/SetupScreenTest.kt` | — |
-| 6.5 — Integración: `SETUP` en NavHost + MainActivity + E2E | **NO INICIADA** | Parcial (solo provider vacío) | Tests de navegación/E2E sin actualizar | — |
+| 6.4 — View: `SetupScreen` (2 pasos) + `SetupScreenTest` | **IMPLEMENTADA Y COMMITEADA** | Sí | 8 UI tests verdes | `5131a06` en `tarea/fase6-4-view` |
+| 6.5 — Integración: `SETUP` en NavHost + MainActivity + E2E | **IMPLEMENTADA Y COMMITEADA** | Sí | Unit + 2 E2E verdes | `b3759e8` en `tarea/fase6-5-integracion` |
 
 ### Tarea 6.1 — Modelos (implementada y commiteada en `5a02c20`)
 
@@ -83,43 +88,48 @@
 - `viewmodel/SetupViewModelTest.kt`: cubre estado inicial, validaciones del paso A, avance a `ADD_GUESTS`, alta/duplicado de comensales, selección de “Tú”, los tres casos de `onConfirmSetup`, `onDismissError` y la Factory. **Verde** (incluye `MainDispatcherRule`).
 - Observación cosmética (no bloquea): al mapear `ParticipantChipUi`, `isPaid = participant.paymentStatus == PaymentStatus.PENDING` está semánticamente invertido respecto al nombre. No hay test que lo cubra y `SetupScreen` no lo usa aún; conviene revisarlo al implementar 6.4/6.5 o en un refactor posterior.
 
-### Tarea 6.4 — View: SetupScreen (pendiente)
+### Tarea 6.4 — View: SetupScreen (implementada y commiteada en `5131a06`)
 
-Falta por completo:
+- `view/SetupScreen.kt` creado con:
+  - `SetupScreen` completamente controlada por `SetupUiState` (sin lógica de negocio en `view/`).
+  - `RestaurantInfoStep`: campos “Nombre del restaurante” (máx. 40) y “Ocasión (opcional)” (máx. 60), contador de caracteres y botón “Siguiente →” condicionado a `canProceedFromRestaurant`.
+  - `AddGuestsStep`: instrucción “Añade a todos los que comparten la cuenta (mínimo 2)”, lista de comensales con `ParticipantAvatar`, marca “Tú” con check, botón “Añadir comensal” (contentDescription `Añadir participante`) y botón “¡Empezar a dividir!” condicionado a `canProceedFromGuests`.
+  - Snackbar para `errorMessage` y reutilización de `AddParticipantDialog` sin duplicar el modal.
+  - `contentDescription = "Seleccionar a <nombre>"` en cada comensal para facilitar el E2E y la accesibilidad.
+- `view/SetupScreenTest.kt` creado con los 8 tests previstos (estado inicial, botón deshabilitado/habilitado, callback de siguiente, paso B, selección de “Tú”, botón final y snackbar de error).
+- Verificación: compilación de `androidTest` OK y **8/8 tests UI en verde** en el emulador (`Pixel_9a`, API 17).
+- Merge a `develop`: `92450f6`.
 
-- No existe `view/SetupScreen.kt` ni los composables privados `RestaurantInfoStep` / `AddGuestsStep`.
-- No existe `app/src/androidTest/java/com/francisco/splitbite/view/SetupScreenTest.kt`.
-- Material reutilizable ya disponible cuando se implemente:
-  - `ParticipantAvatar(...)` y `PrimaryTerracottaButton(...)` en `view/SplitBiteComponents.kt`.
-  - `AddParticipantDialog(onDismiss, onConfirm)` en `view/SplitBillModals.kt` (reutilizar sin duplicar).
-- Pendiente en la pantalla: campos “Nombre del restaurante” (máx. 40) y “Ocasión (opcional)” (máx. 60), chip de paso “1 · Restaurante → 2 · Comensales”, lista de avatares con marca “Tú”, botón “+ Añadir”, botón “¡Empezar a dividir!” condicionado a `canProceedFromGuests`, y snackbar/aviso para `errorMessage`.
-- Falta también el `contentDescription = "Añadir participante"` y los textos que espera el E2E previsto (“Siguiente”, “¡Empezar a dividir!”).
+### Tarea 6.5 — Integración (implementada y commiteada en `b3759e8`)
 
-### Tarea 6.5 — Integración (pendiente)
-
-- `view/SplitBiteNavHost.kt` **no** tiene `SplitBiteScreen.SETUP`; el enum sigue siendo `SPLIT_BILL`, `MY_PAYMENT`, `PAYMENT_CONFIRMATION`, y `previousScreenFor(SPLIT_BILL)` devuelve `null` en lugar de `SETUP`.
-- El arranque condicional (`startOnSetup` / `billState.value.isEmpty()`) no existe: `currentScreen` se inicializa siempre en `SPLIT_BILL`.
-- `MainActivity.kt` **no** crea ni inyecta `SetupViewModel`/`SetupViewModelFactory`; no pasa `startOnSetup` al NavHost.
-- `view/SplitBiteNavigationLogicTest.kt` sigue con los asserts de Fase 5: falta `assertNull(previousScreenFor(SETUP))` y `assertEquals(SETUP, previousScreenFor(SPLIT_BILL))`.
-- `SplitBiteEndToEndTest.kt` no tiene `fullDynamicFlow_setupToPayment`; además el test actual de Fase 5 quedará obsoleto/rojo hasta que el NavHost arranque en SETUP con mesa vacía (o hasta que el E2E prepare explícitamente una mesa con datos).
+- `view/SplitBiteNavHost.kt`:
+  - Enum actualizado: `SETUP, SPLIT_BILL, MY_PAYMENT, PAYMENT_CONFIRMATION`.
+  - `previousScreenFor(SETUP) = null` y `previousScreenFor(SPLIT_BILL) = SETUP`.
+  - Arranque condicional mediante `startOnSetup` (desde `billState.value.isEmpty()`).
+  - `SetupScreen` conectada a `SetupViewModel`; al confirmar con éxito navega a `SPLIT_BILL`.
+  - El botón atrás de `SplitBillScreen` vuelve a `SETUP`; atrás en `SETUP` sale de la app.
+- `MainActivity.kt`: crea `SetupViewModel` con `SetupViewModelFactory` y pasa `startOnSetup` al NavHost.
+- `SplitBiteNavigationLogicTest.kt`: nuevos asserts de `SETUP` (unit test en verde).
+- `SplitBiteEndToEndTest.kt`:
+  - `fullDynamicFlow_setupToPayment`: limpia la mesa antes de lanzar la Activity, crea “El Bodegón”, añade Ana y Carlos, elige a Ana y confirma el setup hasta ver `SplitBillScreen`.
+  - E2E de Fase 5 conservado en `SplitBiteDemoFlowTest` (misma clase de test, otra clase Kotlin), sembrando `SampleBillData` antes de lanzar la Activity para mantener el flujo demo de “La Mesa Verde”.
+- `SplitBiteComponentsTest.kt`: corregido el layout del test (los dos botones estaban superpuestos sin `Column`, lo que impedía el click). No se relajó ninguna aserción.
+- Verificación completa en emulador: **16/16 tests instrumentados en verde** (8 SetupScreen, 2 E2E y 6 de pantallas/componentes).
 
 ### Checklist de la Puerta de Fase 6
 
-- [x] `.\gradlew.bat testDebugUnitTest` → **verde** (toda la suite unitaria, Fases 0–5 + 6.1–6.3).
-- [ ] `.\gradlew.bat assembleDebug` → no re-verificado en esta revisión.
-- [ ] `.\gradlew.bat assembleDebugAndroidTest` → no re-verificado y **fallará/queda incompleto** mientras no exista `SetupScreen` ni estén actualizados los tests.
-- [ ] App instalada arranca en `SetupScreen` → **no**, sigue arrancando en `SPLIT_BILL` (aunque con mesa vacía).
-- [ ] Crear mesa custom + comensales + elegirse + llegar a `SplitBillScreen` → **no implementado**.
-- [x] `main` intacto, rama `feat/splitbite-mvp`, 0 Hilt y 4 carpetas respetadas; `SetupViewModel` usa Factory.
-- [ ] `docs/progreso.md` con Fase 6 COMPLETADA → **no**, está EN CURSO (este documento).
+- [x] `.\gradlew.bat assembleDebug` → **BUILD SUCCESSFUL**.
+- [x] `.\gradlew.bat testDebugUnitTest` → **BUILD SUCCESSFUL** (toda la suite unitaria, Fases 0–6).
+- [x] `.\gradlew.bat assembleDebugAndroidTest` → **BUILD SUCCESSFUL**.
+- [x] `.\gradlew.bat connectedDebugAndroidTest` → **16/16 tests en verde** en emulador.
+- [x] La app instalada arranca en `SetupScreen` (el provider arranca con mesa vacía; E2E dinámico lo verifica).
+- [x] Se puede crear una mesa custom, añadir comensales, elegirse a uno mismo y llegar a `SplitBillScreen` (E2E `fullDynamicFlow_setupToPayment`).
+- [x] `main` intacto, 0 Hilt, 4 carpetas exactas, todas las clases con `ViewModelProvider.Factory`.
+- [x] `docs/progreso.md` actualizado con Fase 6 COMPLETADA.
 
-### Trabajo pendiente, en orden
+### Cierre de Fase 6
 
-1. **6.4**: crear `SetupScreenTest.kt` (RED) → `SetupScreen.kt` (GREEN) → `assembleDebugAndroidTest`.
-2. **6.5**: actualizar `SplitBiteNavigationLogicTest` (RED) → añadir `SETUP` a `SplitBiteScreen`, `previousScreenFor` y arranque condicional en `SplitBiteNavHost` (GREEN) → wiring de `SetupViewModel` en `MainActivity` → añadir E2E `fullDynamicFlow_setupToPayment` y ajustar/aislar el E2E antiguo de demo.
-3. **Verify**: `assembleDebug` + `testDebugUnitTest` + `assembleDebugAndroidTest`.
-4. **Commits atómicos** de 6.4 y 6.5 (6.1–6.3 ya están commiteadas; el plan las define separadas).
-5. Actualizar esta tabla y marcar **Fase 6 COMPLETADA** solo cuando la puerta esté 100% en verde.
+No quedan tareas pendientes de la fase. Única observación cosmética para un futuro refactor (no bloqueante): en `SetupViewModel` el mapeo `ParticipantChipUi.isPaid` usa `paymentStatus == PENDING`, semánticamente invertido respecto al nombre; `SetupScreen` no lo utiliza.
 
 ### Trazabilidad Git
 
@@ -134,8 +144,10 @@ Falta por completo:
 | 6.1 | `tarea/fase6-1-modelos` | `5a02c20` | `SplitBiteModels.kt`, `SplitBiteUiStates.kt`, `SetupModelTest.kt` |
 | 6.2 | `tarea/fase6-2-repository` | `762495c` | `SplitBiteRepository.kt`, `SetupRepositoryTest.kt` |
 | 6.3 | `tarea/fase6-3-viewmodel` | `e4e8630` | `SetupViewModel.kt`, `SetupViewModelTest.kt` |
+| 6.4 | `tarea/fase6-4-view` | `5131a06` | `SetupScreen.kt`, `SetupScreenTest.kt` |
+| 6.5 | `tarea/fase6-5-integracion` | `b3759e8` | `SplitBiteNavHost.kt`, `MainActivity.kt`, tests de navegación y E2E |
 
-- **Merge parcial**: `d52ba44` — `merge: Phase 6 tasks 6.1-6.3 into develop`.
-- **Marcadores de fase** (ramas apuntando al commit de cierre de cada fase): `fase/0-entorno`, `fase/1-modelo-calculo`, `fase/2-repository`, `fase/3-viewmodels`, `fase/4-view-compose`, `fase/5-integracion-e2e` (y `fase/6-onboarding` sobre `develop`).
-- **Estado del working tree**: limpio en lo relativo al código; quedan fuera de Git `secret.env` (ahora ignorado), `.idea/vcs.xml` y ajustes locales de `.idea/` que no forman parte de la fase.
-- **Remoto**: `origin` → `https://github.com/Capyboig/FJGD-SplitBiteProyectoPGL.git` (`develop` y ramas de tarea/fase publicadas; `main` intacto).
+- **Merges a `develop`**: `d52ba44` (6.1–6.3), `92450f6` (6.4), `2734dd3` (6.5, cierre de fase).
+- **Marcadores de fase** (ramas apuntando al commit de cierre de cada fase): `fase/0-entorno`, `fase/1-modelo-calculo`, `fase/2-repository`, `fase/3-viewmodels`, `fase/4-view-compose`, `fase/5-integracion-e2e` y `fase/6-onboarding` (`2734dd3`).
+- **Estado del working tree**: limpio en lo relativo al código; quedan fuera de Git `secret.env` (ignorado), `.idea/vcs.xml` y ajustes locales de `.idea/` que no forman parte de las fases.
+- **Remoto**: `origin` → `https://github.com/Capyboig/FJGD-SplitBiteProyectoPGL.git` (`develop` y todas las ramas de tarea/fase publicadas; `main` intacto en `529ab96`).
