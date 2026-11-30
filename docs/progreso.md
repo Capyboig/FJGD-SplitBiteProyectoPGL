@@ -124,7 +124,7 @@
 - [x] `.\gradlew.bat connectedDebugAndroidTest` → **16/16 tests en verde** en emulador.
 - [x] La app instalada arranca en `SetupScreen` (el provider arranca con mesa vacía; E2E dinámico lo verifica).
 - [x] Se puede crear una mesa custom, añadir comensales, elegirse a uno mismo y llegar a `SplitBillScreen` (E2E `fullDynamicFlow_setupToPayment`).
-- [x] `main` intacto, 0 Hilt, 4 carpetas exactas, todas las clases con `ViewModelProvider.Factory`.
+- [x] `main` no modificado por el agente, 0 Hilt, 4 carpetas exactas, todas las clases con `ViewModelProvider.Factory`.
 - [x] `docs/progreso.md` actualizado con Fase 6 COMPLETADA.
 
 ### Cierre de Fase 6
@@ -150,4 +150,5 @@ No quedan tareas pendientes de la fase. Única observación cosmética para un f
 - **Merges a `develop`**: `d52ba44` (6.1–6.3), `92450f6` (6.4), `2734dd3` (6.5, cierre de fase).
 - **Marcadores de fase** (ramas apuntando al commit de cierre de cada fase): `fase/0-entorno`, `fase/1-modelo-calculo`, `fase/2-repository`, `fase/3-viewmodels`, `fase/4-view-compose`, `fase/5-integracion-e2e` y `fase/6-onboarding` (`2734dd3`).
 - **Estado del working tree**: limpio en lo relativo al código; quedan fuera de Git `secret.env` (ignorado), `.idea/vcs.xml` y ajustes locales de `.idea/` que no forman parte de las fases.
-- **Remoto**: `origin` → `https://github.com/Capyboig/FJGD-SplitBiteProyectoPGL.git` (`develop` y todas las ramas de tarea/fase publicadas; `main` intacto en `529ab96`).
+- **Remoto**: `origin` → `https://github.com/Capyboig/FJGD-SplitBiteProyectoPGL.git` (`develop` y todas las ramas de tarea/fase publicadas).
+- **Sobre `main`**: el agente **no** ha hecho checkout/commit/merge/push sobre `main`. Durante la sesión, Francisco actualizó `main` externamente vía PRs (#1 `fase/4-view-compose`, #2 `fase/5-integracion-e2e`, #3 `develop`), quedando en `4ba2c28`; aún no incluye 6.4/6.5 (`develop` está por delante con `c8e7f74`).
