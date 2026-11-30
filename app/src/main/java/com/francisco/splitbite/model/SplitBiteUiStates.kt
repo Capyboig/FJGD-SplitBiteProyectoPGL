@@ -1,5 +1,24 @@
 package com.francisco.splitbite.model
 
+// ── Setup ─────────────────────────────────────────────────────────────────────
+
+enum class SetupStep { RESTAURANT_INFO, ADD_GUESTS }
+
+data class SetupUiState(
+    val step: SetupStep = SetupStep.RESTAURANT_INFO,
+    val restaurantName: String = "",
+    val occasionLabel: String = "",
+    val participants: List<ParticipantChipUi> = emptyList(),
+    val activeParticipantId: String? = null,
+    val errorMessage: String? = null
+) {
+    val canProceedFromRestaurant: Boolean
+        get() = restaurantName.isNotBlank()
+
+    val canProceedFromGuests: Boolean
+        get() = participants.size >= 2 && activeParticipantId != null
+}
+
 data class ParticipantChipUi(
     val id: String,
     val displayName: String,
